@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join the party — Aux Wars</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         background: #161418; color: #f7f5ee; font: 17px/1.5 ui-rounded, "SF Pro Rounded", system-ui, sans-serif; }
+  main { width: 100%; max-width: 22rem; padding: 32px 24px; text-align: center; }
+  h1 { font-size: 34px; font-weight: 900; letter-spacing: -.03em; margin: 0 0 20px; }
+  .pin { background: #18f908; color: #141414; border-radius: 26px; padding: 14px 20px 8px; text-align: left; }
+  .pin small { font-size: 11px; font-weight: 800; letter-spacing: .14em; opacity: .7; }
+  .pin b { display: block; font-size: 60px; font-weight: 900; letter-spacing: .04em; line-height: 1.1; }
+  a.go { display: block; margin-top: 18px; background: #f7f5ee; color: #141414; border-radius: 999px;
+         padding: 18px; font-weight: 900; text-decoration: none; }
+  a.get { display: inline-block; margin-top: 18px; color: #b9b5bd; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>You're invited to an Aux Wars party.</h1>
+  <div class="pin"><small>GAME PIN</small><b id="pin">····</b></div>
+  <a class="go" id="go" href="auxwars://join">Join in the app</a>
+  <a class="get" href="https://apps.apple.com/app/id6845817719">Don't have Aux Wars yet? Get it here</a>
+</main>
+<script>
+  var pin = (new URLSearchParams(location.search).get('pin') || '').replace(/\D/g, '').slice(0, 4);
+  if (pin.length === 4) {
+    document.getElementById('pin').textContent = pin;
+    var link = 'auxwars://join?pin=' + pin;
+    document.getElementById('go').href = link;
+    location.href = link;
+  }
+</script>
+</body>
+</html>
